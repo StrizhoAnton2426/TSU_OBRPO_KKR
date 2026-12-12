@@ -1,0 +1,9 @@
+<!doctype html>
+<html>
+<head><title>Напоминания</title></head>
+<body>
+    <nav><a href="{{ url_for('index') }}">Главная</a> | <a href="{{ url_for('create_task') }}">Новая задача</a></nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

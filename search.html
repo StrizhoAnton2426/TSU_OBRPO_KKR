@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Поиск задач</h2>
+<form method="get" action="/search">
+    <label>Название содержит: <input type="text" name="q" value="{{ query }}"></label>
+    <button type="submit">Искать</button>
+</form>
+<hr>
+{% if query %}
+    <p>Результаты по запросу "{{ query }}":</p>
+    <ul>
+    {% for task in tasks %}
+        <li>{{ task.title }} (срок: {{ task.due_time.strftime('%Y-%m-%d %H:%M') }})</li>
+    {% else %}
+        <li>Ничего не найдено.</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

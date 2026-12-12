@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Задачи</h2>
+<ul>
+{% for task in tasks %}
+    <li>
+        <strong>{{ task.title }}</strong> — срок: {{ task.due_time.strftime('%Y-%m-%d %H:%M') }}
+        {% if task.notified %} отправлено{% else %} ожидает{% endif %}
+        <p>{{ task.description or '' }}</p>
+    </li>
+{% else %}
+    <li>Задач пока нет.</li>
+{% endfor %}
+</ul>
+{% endblock %}

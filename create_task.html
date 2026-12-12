@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Новая задача</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes">
+    {% for category, message in messages %}
+      <li class="{{ category }}">{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+<form method="post">
+    {{ csrf_token() }}
+    <label>Название: <input type="text" name="title" required></label><br>
+    <label>Описание: <textarea name="description"></textarea></label><br>
+    <label>Срок: <input type="datetime-local" name="due_time" required></label><br>
+    <label>Email: <input type="email" name="email" required></label><br>
+    <button type="submit">Создать</button>
+</form>
+{% endblock %}
